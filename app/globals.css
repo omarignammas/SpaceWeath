@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --color-base: #0a0e14;
+  --color-panel: #121820;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-ink: #e4e9f0;
+  --color-ink-dim: #8891a0;
+  --color-ink-faint: #565f6e;
+
+  --color-hazard-green: #3d9970;
+  --color-hazard-amber: #e8a33d;
+  --color-hazard-orange: #e2703a;
+  --color-hazard-red: #d63b33;
+
+  --color-sky: #7fb0e0;
+}
+
+@theme inline {
+  --color-base: var(--color-base);
+  --color-panel: var(--color-panel);
+  --color-hairline: var(--color-hairline);
+  --color-ink: var(--color-ink);
+  --color-ink-dim: var(--color-ink-dim);
+  --color-ink-faint: var(--color-ink-faint);
+
+  --color-hazard-green: var(--color-hazard-green);
+  --color-hazard-amber: var(--color-hazard-amber);
+  --color-hazard-orange: var(--color-hazard-orange);
+  --color-hazard-red: var(--color-hazard-red);
+
+  --color-sky: var(--color-sky);
+
+  --font-sans: var(--font-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-data), ui-monospace, "SFMono-Regular", monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-base);
+  color: var(--color-ink);
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background: var(--color-hazard-orange);
+  color: var(--color-base);
+}
+
+/* A consistent, on-brand keyboard focus ring — the default browser outline
+   has poor contrast against this dark UI. Only :focus-visible (keyboard/
+   programmatic focus), never on mouse click. */
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* thin scrollbars for feed/ticker panels */
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--color-hairline);
+  border-radius: 3px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
