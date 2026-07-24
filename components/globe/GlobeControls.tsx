@@ -18,8 +18,8 @@ function ControlButton({
       aria-pressed={pressed}
       className={`border px-3 py-1.5 text-[13px] transition-colors ${
         pressed
-          ? "border-ink-dim/60 bg-white/10 text-ink"
-          : "border-hairline bg-white/[0.03] text-ink-dim hover:text-ink"
+          ? "border-ink-dim/60 bg-overlay/10 text-ink"
+          : "border-hairline bg-overlay/3 text-ink-dim hover:text-ink"
       }`}
     >
       {label}
@@ -42,7 +42,7 @@ export function GlobeControls() {
         type="button"
         onClick={requestFocus}
         disabled={!selectedLocation}
-        className="border border-hairline bg-white/[0.03] px-3 py-1.5 text-[13px] text-ink-dim transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-ink-dim"
+        className="border border-hairline bg-overlay/3 px-3 py-1.5 text-[13px] text-ink-dim transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:text-ink-dim"
       >
         Zoom to region
       </button>

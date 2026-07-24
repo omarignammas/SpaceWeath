@@ -87,7 +87,7 @@ export function SafetyZones() {
             type="button"
             onClick={handleAdd}
             disabled={!selectedLocation}
-            className="flex-1 border border-hairline bg-white/[0.03] px-2 py-1.5 text-[13px] text-ink-dim transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex-1 border border-hairline bg-overlay/3 px-2 py-1.5 text-[13px] text-ink-dim transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-40"
           >
             Add at {selectedLocation?.label ?? "selected point"}
           </button>

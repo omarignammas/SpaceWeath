@@ -9,22 +9,24 @@ import { Panel } from "@/components/ui/Panel";
 import { HazardIcon } from "@/components/ui/HazardIcon";
 import type { HazardLayerId } from "@/types";
 
-// Literal Tailwind arbitrary-value classes (not built from a JS hex constant)
-// so the build-time class scanner can actually find and generate them.
+// These map to theme-aware CSS custom properties (globals.css), so each
+// hazard's icon color automatically re-picks its light/dark variant —
+// unlike the fixed hex three.js uses for the same hazards' globe markers,
+// which never change with theme.
 const LAYER_ACTIVE_CLASS: Record<HazardLayerId, string> = {
-  earthquakes: "text-[#e8a33d]",
-  tsunami: "text-[#2ec4d6]",
-  cyclones: "text-[#9d6fd1]",
-  wildfires: "text-[#ff5a36]",
-  volcanoes: "text-[#cc4a4a]",
+  earthquakes: "text-hazard-amber",
+  tsunami: "text-tsunami-icon",
+  cyclones: "text-cyclone-icon",
+  wildfires: "text-wildfire",
+  volcanoes: "text-volcano",
 };
 
 const LAYER_HOVER_CLASS: Record<HazardLayerId, string> = {
-  earthquakes: "group-hover:text-[#e8a33d]",
-  tsunami: "group-hover:text-[#2ec4d6]",
-  cyclones: "group-hover:text-[#9d6fd1]",
-  wildfires: "group-hover:text-[#ff5a36]",
-  volcanoes: "group-hover:text-[#cc4a4a]",
+  earthquakes: "group-hover:text-hazard-amber",
+  tsunami: "group-hover:text-tsunami-icon",
+  cyclones: "group-hover:text-cyclone-icon",
+  wildfires: "group-hover:text-wildfire",
+  volcanoes: "group-hover:text-volcano",
 };
 
 export function LayerToggles() {
@@ -59,7 +61,7 @@ export function LayerToggles() {
                 type="button"
                 onClick={() => toggleLayer(layer.id)}
                 aria-pressed={active}
-                className={`group flex w-full items-center gap-2.5 rounded-sm px-1.5 py-1.5 text-left text-[15px] transition-colors hover:bg-white/5 ${
+                className={`group flex w-full items-center gap-2.5 rounded-sm px-1.5 py-1.5 text-left text-[15px] transition-colors hover:bg-overlay/5 ${
                   active ? "text-ink" : "text-ink-faint hover:text-ink-dim"
                 }`}
               >

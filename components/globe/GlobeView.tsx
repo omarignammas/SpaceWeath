@@ -198,6 +198,7 @@ export function GlobeView() {
   const [mapCenter, setMapCenter] = useState<{ lat: number; lng: number } | null>(null);
   const mapExploredCenterRef = useRef<{ lat: number; lng: number } | null>(null);
 
+  const theme = useAppStore((s) => s.theme);
   const autoRotate = useAppStore((s) => s.autoRotate);
   const nightLayer = useAppStore((s) => s.nightLayer);
   const selectedLocation = useAppStore((s) => s.selectedLocation);
@@ -474,8 +475,8 @@ export function GlobeView() {
           ref={globeRef}
           width={width}
           height={height}
-          backgroundColor="rgba(0,0,0,0)"
-          backgroundImageUrl="/globe/night-sky.png"
+          backgroundColor={theme === "light" ? "#faf9f7" : "rgba(0,0,0,0)"}
+          backgroundImageUrl={theme === "light" ? null : "/globe/night-sky.png"}
           globeImageUrl={nightLayer ? "/globe/earth-night.jpg" : "/globe/earth-blue-marble.jpg"}
           bumpImageUrl="/globe/earth-topology.png"
           globeMaterial={globeMaterial}

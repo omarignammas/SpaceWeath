@@ -7,6 +7,7 @@
   --color-ink: #e4e9f0;
   --color-ink-dim: #8891a0;
   --color-ink-faint: #565f6e;
+  --color-overlay: #ffffff;
 
   --color-hazard-green: #3d9970;
   --color-hazard-amber: #e8a33d;
@@ -14,6 +15,77 @@
   --color-hazard-red: #d63b33;
 
   --color-sky: #7fb0e0;
+
+  /* UI-chrome accents for the hazard layers that don't have a severity
+     scale (sidebar icons etc.) — distinct from the fixed hex constants
+     three.js uses for the same hazards' globe markers, which never change
+     with theme (see the note on --color-space below). */
+  --color-tsunami-icon: #2ec4d6;
+  --color-cyclone-icon: #9d6fd1;
+  --color-wildfire: #ff5a36;
+  --color-volcano: #cc4a4a;
+
+  /* The globe viewport (starfield + space) stays dark in both themes — a
+     white backdrop behind stars would look broken — so it keeps its own
+     fixed tokens instead of following --color-base/--color-panel. */
+  --color-space: #0a0e14;
+}
+
+/* Both themes are also written as plain attribute selectors (not just
+   :root-scoped) so a subtree can pin itself to one theme regardless of the
+   app-wide setting — the globe viewport below always forces data-theme
+   ="dark" on itself, since a starfield needs a dark backdrop either way. */
+[data-theme="dark"] {
+  --color-base: #0a0e14;
+  --color-panel: #121820;
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-ink: #e4e9f0;
+  --color-ink-dim: #8891a0;
+  --color-ink-faint: #565f6e;
+  --color-overlay: #ffffff;
+
+  --color-hazard-green: #3d9970;
+  --color-hazard-amber: #e8a33d;
+  --color-hazard-orange: #e2703a;
+  --color-hazard-red: #d63b33;
+
+  --color-sky: #7fb0e0;
+
+  --color-tsunami-icon: #2ec4d6;
+  --color-cyclone-icon: #9d6fd1;
+  --color-wildfire: #ff5a36;
+  --color-volcano: #cc4a4a;
+
+  color-scheme: dark;
+}
+
+/* Light theme — same tokens, values swapped. Hazard/sky hues are darker,
+   more saturated variants of their dark-mode counterparts (not the same
+   hex): colors tuned to sit brightly on a near-black panel read as
+   low-contrast pastel washes on white, so each was re-picked to clear
+   4.5:1 against the light panel while staying recognizably the same hue. */
+[data-theme="light"] {
+  --color-base: #faf9f7;
+  --color-panel: #ffffff;
+  --color-hairline: rgba(0, 0, 0, 0.1);
+  --color-ink: #1b1e24;
+  --color-ink-dim: #5b616c;
+  --color-ink-faint: #9aa0aa;
+  --color-overlay: #000000;
+
+  --color-hazard-green: #267355;
+  --color-hazard-amber: #96600a;
+  --color-hazard-orange: #b04f20;
+  --color-hazard-red: #b32a23;
+
+  --color-sky: #2f679f;
+
+  --color-tsunami-icon: #0e7791;
+  --color-cyclone-icon: #6a4bab;
+  --color-wildfire: #c93d1c;
+  --color-volcano: #a83636;
+
+  color-scheme: light;
 }
 
 @theme inline {
@@ -23,6 +95,7 @@
   --color-ink: var(--color-ink);
   --color-ink-dim: var(--color-ink-dim);
   --color-ink-faint: var(--color-ink-faint);
+  --color-overlay: var(--color-overlay);
 
   --color-hazard-green: var(--color-hazard-green);
   --color-hazard-amber: var(--color-hazard-amber);
@@ -30,6 +103,11 @@
   --color-hazard-red: var(--color-hazard-red);
 
   --color-sky: var(--color-sky);
+  --color-tsunami-icon: var(--color-tsunami-icon);
+  --color-cyclone-icon: var(--color-cyclone-icon);
+  --color-wildfire: var(--color-wildfire);
+  --color-volcano: var(--color-volcano);
+  --color-space: var(--color-space);
 
   --font-sans: var(--font-condensed), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-data), ui-monospace, "SFMono-Regular", monospace;

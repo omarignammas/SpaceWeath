@@ -114,7 +114,7 @@ export function CitySearch() {
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => selectResult(result)}
                   className={`block w-full truncate px-3 py-2 text-left text-[14px] ${
-                    i === safeActiveIndex ? "bg-white/[0.06] text-ink" : "text-ink-dim hover:text-ink"
+                    i === safeActiveIndex ? "bg-overlay/6 text-ink" : "text-ink-dim hover:text-ink"
                   }`}
                 >
                   {resultLabel(result)}

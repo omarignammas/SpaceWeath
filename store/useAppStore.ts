@@ -2,6 +2,9 @@ import { create } from "zustand";
 import type { HazardLayerId, SafetyZone, SelectedLocation, TimeWindowId } from "@/types";
 
 const SAFETY_ZONES_STORAGE_KEY = "terra-watch:safety-zones";
+const THEME_STORAGE_KEY = "terra-watch:theme";
+
+export type Theme = "dark" | "light";
 
 function persistSafetyZones(zones: SafetyZone[]) {
   try {
@@ -11,7 +14,27 @@ function persistSafetyZones(zones: SafetyZone[]) {
   }
 }
 
+// The `data-theme` attribute drives all the CSS custom properties (see
+// globals.css); an inline bootstrap script in layout.tsx sets it before
+// first paint using this same storage key, so this only needs to keep it in
+// sync on subsequent toggles.
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Storage unavailable — theme just won't persist across reloads.
+  }
+}
+
 interface AppState {
+  /** Defaults to "dark" to match SSR output; corrected client-side from
+   *  the DOM (already set by the inline bootstrap script) on mount — see
+   *  Providers.tsx. */
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  toggleTheme: () => void;
+
   activeLayers: Set<HazardLayerId>;
   toggleLayer: (id: HazardLayerId) => void;
 
@@ -48,6 +71,22 @@ interface AppState {
 }
 
 export const useAppStore = create<AppState>((set) => ({
+  theme: "dark",
+  // The night layer (globe city-lights texture) relies on a dark surface to
+  // read correctly — switching to light mode turns it off automatically so
+  // it can't be left showing against a bright globe background.
+  setTheme: (theme) =>
+    set((state) => {
+      applyTheme(theme);
+      return { theme, nightLayer: theme === "light" ? false : state.nightLayer };
+    }),
+  toggleTheme: () =>
+    set((state) => {
+      const next: Theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme(next);
+      return { theme: next, nightLayer: next === "light" ? false : state.nightLayer };
+    }),
+
   activeLayers: new Set<HazardLayerId>([
     "earthquakes",
     "tsunami",
